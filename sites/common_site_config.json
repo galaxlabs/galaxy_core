@@ -1,0 +1,13 @@
+{
+  "db_engine": "mysql",
+  "default_site": "xg-crm.online",
+  "developer_mode": 1,
+  "sites": [
+    "site1.local",
+    "xg-crm.online"
+  ],
+  "domains": {
+    "site1.local": "site1.local",
+    "xg-crm.online": "xg-crm.online"
+  }
+}

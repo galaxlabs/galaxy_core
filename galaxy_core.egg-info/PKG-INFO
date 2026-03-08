@@ -1,0 +1,71 @@
+Metadata-Version: 2.4
+Name: galaxy-core
+Version: 0.1.0
+Summary: Galaxy Core: Django-based ERP platform with bench-like tooling
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: Django<6.0,>=5.1
+Requires-Dist: djangorestframework>=3.15
+Requires-Dist: django-cors-headers>=4.4
+Requires-Dist: django-cotton>=0.9
+Requires-Dist: django-filter>=24.3
+Requires-Dist: psycopg[binary]>=3.2
+Requires-Dist: mysqlclient>=2.2
+Requires-Dist: click>=8.1
+Requires-Dist: rich>=13.8
+Requires-Dist: python-dotenv>=1.0
+Requires-Dist: pydantic>=2.9
+Provides-Extra: dev
+Requires-Dist: ruff>=0.6; extra == "dev"
+Requires-Dist: pytest>=8.3; extra == "dev"
+Requires-Dist: pytest-django>=4.9; extra == "dev"
+Requires-Dist: mypy>=1.11; extra == "dev"
+Requires-Dist: django-stubs>=5.1; extra == "dev"
+
+# Galaxy Core
+
+Galaxy Core is a greenfield Django-based platform intended as a modern alternative ERP framework.
+
+## Goals
+
+- Metadata-driven business apps
+- Bench-like CLI for project/site operations
+- Modern frontend shell (Vite + Tailwind + shadcn/ui)
+- Multi-database support
+
+## Current Status
+
+Bootstrap phase:
+
+- Django project scaffold in `web/`
+- Core domain app scaffold in `apps/core`
+- CLI scaffold in `coretool/`
+
+## Quick Start (Bootstrap)
+
+1. Install dependencies:
+   - `python -m pip install -e .`
+   - This triggers frontend `npm install` automatically if npm exists.
+2. Run checks:
+   - `coretool check`
+3. Run one-shot setup:
+   - `coretool setup`
+4. Run dev server:
+   - `coretool start`
+   - or short alias: `gx start`
+
+## New User Installer
+
+- Open `/installer` in browser after starting Django.
+- Configure:
+  - `Site Name`
+  - `Host Name (Domain)`
+  - DB settings
+  - optional migrate + nginx config generation
+- Then run `coretool setup`.
+
+## CLI Names
+
+- `coretool` (full)
+- `gx` (short)
+- `galaxy` (friendly)

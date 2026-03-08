@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 33% 98%;
+  --foreground: 224 24% 14%;
+  --border: 220 17% 90%;
+  --input: 220 17% 90%;
+  --ring: 227 76% 58%;
+  --primary: 227 76% 58%;
+  --primary-foreground: 0 0% 100%;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}

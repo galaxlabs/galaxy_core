@@ -1,0 +1,8 @@
+{
+  "site_name": "site1.local",
+  "host_name": "site1.local",
+  "db_name": "galaxy_core",
+  "db_engine": "sqlite",
+  "db_host": "127.0.0.1",
+  "db_port": ""
+}

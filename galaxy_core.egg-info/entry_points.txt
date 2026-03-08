@@ -1,0 +1,4 @@
+[console_scripts]
+coretool = coretool.cli:main
+galaxy = coretool.cli:main
+gx = coretool.cli:main

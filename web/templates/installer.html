@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galaxy Core Installer</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; background:#f4f7ff; color:#111827; }
+      .wrap { max-width: 860px; margin: 24px auto; background:#fff; border:1px solid #dbe1f1; border-radius:12px; padding:20px; }
+      .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .field { display:flex; flex-direction:column; gap:6px; }
+      input, select { border:1px solid #cbd5e1; border-radius:8px; padding:8px 10px; }
+      button { background:#334155; color:#fff; border:0; border-radius:8px; padding:10px 14px; cursor:pointer; }
+      .msg { margin:10px 0; background:#ecfeff; border:1px solid #a5f3fc; border-radius:8px; padding:10px; }
+      .err { margin:10px 0; background:#fff1f2; border:1px solid #fecdd3; border-radius:8px; padding:10px; color:#9f1239; }
+      .chk { display:flex; align-items:center; gap:8px; }
+      .chk input { width:16px; height:16px; }
+      ul { margin:8px 0 0 18px; }
+      .site-list { margin-top:14px; border-top:1px solid #e2e8f0; padding-top:12px; }
+      @media (max-width: 800px) { .grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Galaxy Core Installer</h1>
+      <p>Onboarding setup for DB, multi-site domain mapping, and deploy config generation.</p>
+      {% if message %}
+      <div class="msg">{{ message }}</div>
+      {% endif %}
+      {% if error %}
+      <div class="err">{{ error }}</div>
+      {% endif %}
+      {% if details %}
+      <div class="msg">
+        <strong>Applied changes</strong>
+        <ul>
+          {% for item in details %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="grid">
+          <div class="field">
+            <label>Site Name</label>
+            <input name="site_name" value="site1.local" />
+          </div>
+          <div class="field">
+            <label>Host Name (Domain)</label>
+            <input name="host_name" value="site1.local" />
+          </div>
+          <div class="field">
+            <label>DB Engine</label>
+            <select name="db_engine">
+              <option value="sqlite">sqlite</option>
+              <option value="postgres">postgres</option>
+              <option value="mysql">mysql</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>DB Name</label>
+            <input name="db_name" value="galaxy_core" />
+          </div>
+          <div class="field">
+            <label>DB User</label>
+            <input name="db_user" />
+          </div>
+          <div class="field">
+            <label>DB Password</label>
+            <input name="db_password" type="password" />
+          </div>
+          <div class="field">
+            <label>DB Host</label>
+            <input name="db_host" value="127.0.0.1" />
+          </div>
+          <div class="field">
+            <label>DB Port</label>
+            <input name="db_port" />
+          </div>
+          <div class="field">
+            <label>Backend Port (for nginx proxy)</label>
+            <input name="backend_port" value="8000" />
+          </div>
+          <div class="field">
+            <label>SSL Email</label>
+            <input name="ssl_email" placeholder="admin@example.com" />
+          </div>
+          <div class="field">
+            <label>Default Site</label>
+            <label class="chk"><input type="checkbox" name="set_default" checked /> Set this site as default</label>
+          </div>
+          <div class="field">
+            <label>Migration</label>
+            <label class="chk"><input type="checkbox" name="run_migrate" checked /> Run migrations now</label>
+          </div>
+          <div class="field">
+            <label>Nginx Config</label>
+            <label class="chk"><input type="checkbox" name="generate_nginx" checked /> Generate nginx server block</label>
+          </div>
+          <div class="field">
+            <label>Enable SSL</label>
+            <label class="chk"><input type="checkbox" name="enable_ssl" checked /> Request Let's Encrypt SSL via certbot</label>
+          </div>
+          <div class="field">
+            <label>Apply Domain Now</label>
+            <label class="chk"><input type="checkbox" name="apply_domain_now" /> Run helper now (needs sudo/certbot)</label>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <button type="submit">Run Onboarding Setup</button>
+        </div>
+      </form>
+
+      <div class="site-list">
+        <h3>Configured Sites</h3>
+        {% if installed_sites %}
+        <ul>
+          {% for row in installed_sites %}
+          <li><strong>{{ row.site_name }}</strong> {% if row.host_name %}→ {{ row.host_name }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p>No sites configured yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
